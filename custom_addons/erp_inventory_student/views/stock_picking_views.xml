@@ -1,0 +1,41 @@
+<odoo>
+    <record id="view_picking_form_erp_mf02" model="ir.ui.view">
+        <field name="name">stock.picking.form.erp.mf02</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="button_mf02_reserve"
+                        string="Đặt giữ (MF-02)"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="picking_type_code not in ('outgoing', 'internal') or state in ('done', 'cancel')"/>
+                <button name="button_mf02_dispatch"
+                        string="Xuất hàng (MF-02)"
+                        type="object"
+                        class="btn-primary"
+                        invisible="picking_type_code not in ('outgoing', 'internal') or state in ('done', 'cancel') or not erp_mf02_reserved_at"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="MF-02 (Đặt giữ &amp; Xuất)"
+                      name="erp_mf02_page"
+                      invisible="picking_type_code not in ('outgoing', 'internal')">
+                    <group>
+                        <group string="Kiểm soát 2 bước">
+                            <field name="erp_mf02_stage"/>
+                            <field name="erp_mf02_version"/>
+                            <field name="erp_mf02_idempotency_key"
+                                   readonly="state in ('done', 'cancel')"/>
+                        </group>
+                        <group string="Truy vết thao tác">
+                            <field name="erp_mf02_reserved_at"/>
+                            <field name="erp_mf02_reserved_by_id"/>
+                            <field name="erp_mf02_dispatched_at"/>
+                            <field name="erp_mf02_dispatched_by_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
