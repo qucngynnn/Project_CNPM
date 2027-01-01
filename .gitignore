@@ -1,0 +1,33 @@
+# Secrets & local configs
+.env
+config/odoo.conf
+
+# Backups & database dumps
+backups/*
+!backups/.gitkeep
+*.dump
+*.sql
+
+# Python / Odoo cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large AI artifacts / raw datasets (do not commit to Git)
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin
+*.joblib
+*.pkl
+datasets/raw/
